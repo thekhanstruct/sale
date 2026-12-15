@@ -2,1035 +2,322 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spring Clean</title>
-    <meta name="description" content="Premium household items and decor at a 40% discount. Automated IKEA inventory.">
-    <style>
-/* EMBEDDED MARKETPLACE STYLES - ZERO CACHE LAG */
-/* Premium Marketplace Dark Theme */
-:root {
-    --bg-color: #f0f2f5;
-    --sidebar-bg: #ffffff;
-    --card-bg: #ffffff;
-    --accent-color: #1877f2; /* FB Blue */
-    --accent-hover: #166fe5;
-    --text-primary: #050505;
-    --text-secondary: #65676b;
-    --border-color: #e4e6eb;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-}
-
-body {
-    background-color: var(--bg-color);
-    color: var(--text-primary);
-    overflow-x: hidden;
-}
-
-/* Layout */
-
-.marketplace-layout {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-.app-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.25rem 2rem;
-    border-bottom: 1px solid var(--border-color);
-    background: var(--sidebar-bg);
-}
-
-.app-header .logo {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 1.25rem;
-    font-weight: 700;
-}
-
-.main-content {
-    flex: 1;
-    padding: 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
-    width: 100%;
-}
-
-.controls-row {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-    flex-wrap: wrap;
-}
-
-.search-input-wrapper {
-    flex: 1;
-    min-width: 250px;
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.search-icon {
-    position: absolute;
-    left: 1rem;
-    color: var(--text-secondary);
-}
-
-.search-input-wrapper input {
-    width: 100%;
-    padding: 0.75rem 1rem 0.75rem 3rem;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    background: var(--sidebar-bg);
-    color: var(--text-primary);
-    font-size: 0.95rem;
-}
-
-.search-input-wrapper input:focus {
-    border-color: var(--accent-color);
-    outline: none;
-}
-
-.search-actions {
-    display: flex;
-    gap: 0.5rem;
-}
-
-.btn-secondary {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1rem;
-    background: transparent;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    color: var(--text-primary);
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: 0.2s;
-}
-
-.btn-secondary:hover {
-    border-color: var(--text-secondary);
-    background: var(--sidebar-bg);
-}
-
-.btn-secondary.active {
-    border-color: var(--accent-color);
-    color: var(--accent-color);
-    background: rgba(59, 130, 246, 0.1);
-}
-
-/* Category Chips */
-.category-chips {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-    overflow-x: auto;
-    padding-bottom: 0.5rem; /* For scrollbar */
-}
-
-.chip {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    background: var(--sidebar-bg);
-    border: 1px solid var(--border-color);
-    color: var(--text-secondary);
-    cursor: pointer;
-    white-space: nowrap;
-    transition: 0.2s;
-}
-
-.chip:hover {
-    border-color: var(--text-secondary);
-    color: var(--text-primary);
-}
-
-.chip.active {
-    background: var(--accent-color);
-    color: white;
-    border-color: var(--accent-color);
-}
-
-/* Retailer Logos Row */
-.retailer-row {
-    display: flex;
-    align-items: center;
-    margin-bottom: 2rem;
-    overflow-x: auto;
-}
-
-.retailer-logos {
-    display: flex;
-    gap: 0.75rem;
-}
-
-.retailer-logo-btn {
-    background: var(--sidebar-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    height: 38px;
-    padding: 5px 10px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: 0.2s;
-}
-
-
-
-.retailer-logo-btn img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.retailer-logo-btn:hover {
-    border-color: var(--text-secondary);
-    transform: translateY(-1px);
-}
-
-.retailer-logo-btn.active {
-    border-color: var(--accent-color);
-    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
-    background: rgba(59, 130, 246, 0.12);
-}
-
-/* Grid & Cards */
-.inventory-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.5rem;
-}
-
-.item-card {
-    background-color: var(--card-bg);
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    overflow: hidden;
-    transition: border-color 0.2s, box-shadow 0.2s;
-    display: flex;
-    flex-direction: column;
-}
-
-.item-card.expanded {
-    border-color: var(--accent-color);
-    box-shadow: 0 0 0 1px var(--accent-color);
-}
-
-.card-image-wrap {
-    width: 100%;
-    height: 230px;
-    cursor: pointer;
-    background-color: #111;
-    position: relative;
-    overflow: hidden;
-}
-
-.item-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s ease;
-}
-
-.card-image-wrap:hover .item-img {
-    transform: scale(1.03);
-}
-
-.card-badge-discount {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    background: #10b981;
-    color: #ffffff;
-    font-size: 0.75rem;
-    font-weight: 800;
-    padding: 4px 8px;
-    border-radius: 6px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
-    z-index: 2;
-}
-
-.card-badge-qty {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: rgba(15, 23, 42, 0.85);
-    backdrop-filter: blur(8px);
-    color: #94a3b8;
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    z-index: 2;
-}
-
-.card-content {
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.card-header {
-    cursor: pointer;
-}
-
-.card-header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.25rem;
-}
-
-.item-category {
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    font-weight: 600;
-}
-
-.item-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin: 0.25rem 0;
-    line-height: 1.35;
-    color: var(--text-primary);
-}
-
-.item-specs-preview {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    margin-bottom: 0.25rem;
-}
-
-.condition-badge {
-    display: inline-block;
-    background-color: #21262d;
-    color: #8b949e;
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 0.2rem 0.5rem;
-    border-radius: 4px;
-    border: 1px solid var(--border-color);
-}
-
-.card-pricing-block {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-top: 0.25rem;
-}
-
-.price-main-wrap {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-}
-
-.price-current {
-    font-size: 1.75rem;
-    font-weight: 800;
-    color: #ffffff;
-    letter-spacing: -0.5px;
-}
-
-.price-original {
-    font-size: 1.05rem;
-    color: #6e7681;
-    text-decoration: line-through;
-    font-weight: 500;
-}
-
-.savings-pill {
-    background: rgba(16, 185, 129, 0.12);
-    border: 1px solid rgba(16, 185, 129, 0.3);
-    color: #10b981;
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 6px;
-}
-
-/* Retailer Compare Row */
-.retailer-compare-row {
-    margin: 0.25rem 0;
-}
-
-.retailer-compare-btn {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    width: 100%;
-    padding: 0.45rem 0.75rem;
-    background: rgba(22, 27, 34, 0.9);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    text-decoration: none;
-    color: var(--text-secondary);
-    transition: all 0.2s ease;
-    box-sizing: border-box;
-}
-
-.retailer-compare-btn:hover {
-    background: rgba(56, 139, 253, 0.1);
-    border-color: var(--accent-color);
-    color: var(--text-primary);
-}
-
-.compare-text {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #8b949e;
-}
-
-.compare-logo-wrap {
-    display: flex;
-    align-items: center;
-    height: 20px;
-}
-
-
-
-.compare-arrow {
-    color: var(--accent-color);
-    transition: transform 0.2s;
-}
-
-.retailer-compare-btn:hover .compare-arrow {
-    transform: translate(2px, -2px);
-}
-
-.card-actions-row {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 0.25rem;
-}
-
-.btn-card-save, .btn-card-expand {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    padding: 0.55rem 0.75rem;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    background: transparent;
-    color: var(--text-primary);
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.btn-card-save:hover, .btn-card-expand:hover {
-    background: var(--sidebar-bg);
-    border-color: var(--text-secondary);
-}
-
-.btn-card-save.saved {
-    background: rgba(239, 68, 68, 0.12);
-    border-color: #ef4444;
-    color: #ef4444;
-}
-
-/* Expanded Content */
-.card-expanded-content {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border-color);
-    animation: fadeIn 0.3s ease;
-}
-
-.item-desc {
-    font-size: 0.9rem;
-    color: #c9d1d9;
-    line-height: 1.5;
-    margin-bottom: 1.5rem;
-}
-
-.specs-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-.spec-box {
-    background-color: #111;
-    padding: 0.75rem;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-}
-
-.spec-box label {
-    display: block;
-    font-size: 0.65rem;
-    color: var(--text-secondary);
-    margin-bottom: 0.25rem;
-    letter-spacing: 0.5px;
-}
-
-.spec-box span {
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-
-.expanded-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.btn-primary, .btn-secondary {
-    width: 100%;
-    padding: 0.75rem;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    cursor: pointer;
-    border: none;
-}
-
-.btn-primary {
-    background-color: var(--accent-color);
-    color: white;
-}
-
-.btn-primary:hover {
-    background-color: var(--accent-hover);
-}
-
-.btn-primary:disabled {
-    background-color: #30363d;
-    color: #8b949e;
-    cursor: not-allowed;
-}
-
-.btn-secondary {
-    background-color: var(--sidebar-bg);
-    color: var(--text-primary);
-    border: 1px solid var(--border-color);
-}
-
-.btn-secondary:hover {
-    background-color: #2d333b;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* Modal styling kept mostly intact but adapted to dark theme */
-.modal {
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0,0,0,0.8);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-}
-.force-hide { display: none !important; }
-
-.modal-content {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    padding: 2rem;
-    border-radius: 16px;
-    width: 90%;
-    max-width: 400px;
-    text-align: center;
-}
-
-.input-group input {
-    width: 100%;
-    padding: 1rem;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-color);
-    color: white;
-    font-size: 1rem;
-}
-.pay-btn {
-    width: 100%;
-    padding: 1rem;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 0.5rem;
-}
-.btn-venmo { background: #008CFF; color: white; }
-.btn-cashapp { background: #00D632; color: white; }
-.btn-zelle { background: #74189B; color: white; }
-.pay-icon { height: 20px; }
-
-
-/* Mobile Responsiveness Fixes */
-
-@media (max-width: 768px) {
-    .app-header {
-        padding: 1rem;
-    }
-    .main-content {
-        padding: 1rem;
-    }
-    .inventory-grid {
-        grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
-    }
-}
-
-
-.retailer-logo-btn svg,
-.compare-logo-wrap svg {
-    height: 20px !important;
-    max-height: 20px !important;
-    width: auto !important;
-    max-width: 80px !important;
-    display: block !important;
-    object-fit: contain !important;
-}
-
-
-/* FB Marketplace Modern Light Styles */
-body {
-    background-color: var(--bg-color);
-    color: var(--text-primary);
-}
-
-.app-header {
-    background: #ffffff !important;
-    border-bottom: 1px solid #e4e6eb !important;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-}
-
-.app-header .logo, .app-header span, .app-header h1 {
-    color: #050505 !important;
-}
-
-.search-input-wrapper input {
-    background: #f0f2f5 !important;
-    border: 1px solid #e4e6eb !important;
-    color: #050505 !important;
-}
-
-.search-input-wrapper input:focus {
-    border-color: #1877f2 !important;
-    background: #ffffff !important;
-}
-
-.chip {
-    background: #ffffff !important;
-    border: 1px solid #e4e6eb !important;
-    color: #65676b !important;
-    font-weight: 600;
-}
-
-.chip:hover {
-    background: #f0f2f5 !important;
-    color: #050505 !important;
-}
-
-.chip.active {
-    background: #e7f3ff !important;
-    color: #1877f2 !important;
-    border-color: #1877f2 !important;
-}
-
-.retailer-logo-btn {
-    background: #ffffff !important;
-    border: 1px solid #e4e6eb !important;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-}
-
-.retailer-logo-btn:hover {
-    border-color: #1877f2 !important;
-    background: #f7f8fa !important;
-}
-
-.retailer-logo-btn.active {
-    border-color: #1877f2 !important;
-    background: #e7f3ff !important;
-    box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.3) !important;
-}
-
-.item-card {
-    background-color: #ffffff !important;
-    border: 1px solid #e4e6eb !important;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-}
-
-.item-card:hover {
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
-}
-
-.card-image-wrap {
-    background-color: #f7f8fa !important;
-}
-
-.item-title {
-    color: #050505 !important;
-}
-
-.item-category {
-    color: #65676b !important;
-}
-
-.condition-badge {
-    background-color: #f0f2f5 !important;
-    color: #65676b !important;
-    border: 1px solid #e4e6eb !important;
-}
-
-.price-current {
-    color: #050505 !important;
-}
-
-.price-original {
-    color: #65676b !important;
-}
-
-/* Soft red sale badge instead of neon green */
-.savings-pill {
-    background: #ffebe9 !important;
-    border: 1px solid #fcd3d1 !important;
-    color: #d9381e !important;
-}
-
-.card-badge-discount {
-    background: #e41e3f !important;
-    color: #ffffff !important;
-    box-shadow: 0 2px 6px rgba(228, 30, 63, 0.3) !important;
-}
-
-.card-badge-qty {
-    background: rgba(255, 255, 255, 0.92) !important;
-    color: #050505 !important;
-    border: 1px solid #e4e6eb !important;
-}
-
-.retailer-compare-btn {
-    background: #f7f8fa !important;
-    border: 1px solid #e4e6eb !important;
-}
-
-.retailer-compare-btn:hover {
-    background: #e7f3ff !important;
-    border-color: #1877f2 !important;
-}
-
-.compare-text {
-    color: #65676b !important;
-}
-
-.btn-card-save, .btn-card-expand {
-    border: 1px solid #e4e6eb !important;
-    color: #050505 !important;
-    background: #ffffff !important;
-}
-
-.btn-card-save:hover, .btn-card-expand:hover {
-    background: #f0f2f5 !important;
-}
-
-.spec-box {
-    background-color: #f7f8fa !important;
-    border: 1px solid #e4e6eb !important;
-}
-
-.spec-box label {
-    color: #65676b !important;
-}
-
-.spec-box span {
-    color: #050505 !important;
-}
-
-.btn-primary {
-    background-color: #1877f2 !important;
-    color: #ffffff !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-}
-
-.btn-primary:hover {
-    background-color: #166fe5 !important;
-}
-
-.btn-secondary {
-    background-color: #f0f2f5 !important;
-    color: #050505 !important;
-    border: 1px solid #e4e6eb !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-}
-
-.btn-secondary:hover {
-    background-color: #e4e6eb !important;
-}
-
-/* Modal Light styling */
-.modal-content, .drawer-content {
-    background-color: #ffffff !important;
-    color: #050505 !important;
-    border: 1px solid #e4e6eb !important;
-}
-
-/* FB Carousel Dots Styling */
-.carousel-dots-wrap {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    background: rgba(0, 0, 0, 0.55);
-    padding: 4px 8px;
-    border-radius: 12px;
-    backdrop-filter: blur(4px);
-    z-index: 4;
-}
-
-.carousel-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.45);
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.carousel-dot.active {
-    width: 8px;
-    height: 8px;
-    background: #ffffff;
-}
-
-.carousel-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid #e4e6eb;
-    color: #050505;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 4;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.12);
-    transition: all 0.2s ease;
-}
-
-.carousel-arrow:hover {
-    background: #ffffff;
-    transform: translateY(-50%) scale(1.08);
-}
-
-</style>
-    <link rel="stylesheet" href="index.css?v=2026090603">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Reunion Resident</title>
+    <meta name="description" content="Reunion Resident: a marketplace of home goods, furniture and decor from residents of The Reunion Apartments. Pickup at 9 E 4th Street, downtown Tulsa.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/svg+xml" href="reunion-logo.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --bg: #ffffff;
+    --surface: #f0f2f5;
+    --border: #e4e6eb;
+    --text: #050505;
+    --muted: #65676b;
+    --blue: #1877f2;
+    --blue-soft: #e7f0fd;
+    --reunion: #396abd;
+    --red: #e41e3f;
+    --red-soft: #ffebe9;
+    --green: #31a24c;
+    --radius: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--text); }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.34; -webkit-font-smoothing: antialiased; }
+button { font-family: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+.force-hide { display: none !important; }
+
+/* Header */
+.app-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+.header-inner { max-width: 1440px; margin: 0 auto; height: 64px; padding: 0 20px; display: flex; align-items: center; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+.brand img { width: 40px; height: 40px; display: block; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-name { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.4px; color: var(--text); }
+.brand-sub { font-size: 0.72rem; font-weight: 600; color: var(--reunion); letter-spacing: 0.2px; }
+.header-search { flex: 1; max-width: 640px; position: relative; }
+.search-box { position: relative; width: 100%; }
+.search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.search-box input { width: 100%; height: 42px; border: none; border-radius: 21px; background: var(--surface); padding: 0 16px 0 42px; font: inherit; font-size: 1rem; color: var(--text); outline: none; }
+.search-box input:focus { box-shadow: 0 0 0 2px var(--blue) inset; background: #fff; }
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.btn-ghost { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: var(--radius); border: none; background: transparent; font-weight: 600; font-size: 0.98rem; }
+.btn-ghost:hover { background: var(--surface); }
+.btn-ghost.active { background: var(--blue-soft); color: var(--blue); }
+.saved-count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--red); color: #fff; font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.mobile-search { display: none; padding: 0 16px 12px; }
+
+/* Pickup banner */
+.pickup-banner { background: var(--blue-soft); border-bottom: 1px solid #d4e3fb; }
+.pickup-inner { max-width: 1440px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; cursor: pointer; }
+.pickup-inner > svg { color: var(--blue); flex-shrink: 0; }
+.pickup-title { font-weight: 700; font-size: 1rem; }
+.pickup-meta { color: var(--text); font-size: 0.95rem; }
+.pickup-dot { color: var(--muted); }
+.pickup-link { margin-left: auto; color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; background: none; border: none; font-size: 0.95rem; }
+.pickup-chev { display: none; margin-left: auto; color: var(--text); }
+.pickup-details { max-width: 1440px; margin: 0 auto; padding: 0 20px 16px 56px; display: grid; gap: 10px; }
+.pickup-step { display: flex; gap: 10px; align-items: center; font-size: 0.93rem; font-weight: 500; }
+.pickup-step b { width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 0.78rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pickup-note { font-size: 0.85rem; color: var(--muted); }
+
+/* Main */
+.main { max-width: 1440px; margin: 0 auto; padding: 24px 20px 64px; }
+.page-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 18px; }
+.page-title small { font-size: 1rem; font-weight: 500; color: var(--muted); margin-left: 10px; letter-spacing: 0; }
+.toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; flex: 1; padding: 2px 0; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex-shrink: 0; height: 38px; padding: 0 18px; border-radius: 19px; border: 1px solid #ccd0d5; background: #fff; font-size: 0.98rem; font-weight: 500; white-space: nowrap; }
+.chip:hover { background: var(--surface); }
+.chip.active { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+.toolbar-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: var(--radius); border: 1px solid #ccd0d5; background: #fff; font-size: 0.98rem; font-weight: 600; }
+.toolbar-btn:hover { background: var(--surface); }
+.toolbar-btn.active { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+.sort-wrap { position: relative; flex-shrink: 0; }
+.sort-wrap select { appearance: none; -webkit-appearance: none; height: 40px; padding: 0 38px 0 16px; border-radius: var(--radius); border: 1px solid #ccd0d5; background: #fff; font: inherit; font-size: 0.98rem; font-weight: 600; color: var(--text); cursor: pointer; }
+.sort-wrap svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.filter-panel { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+.filter-panel h3 { font-size: 0.85rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 10px; }
+.retailer-logos { display: flex; flex-wrap: wrap; gap: 8px; }
+.retailer-logo-btn { height: 40px; padding: 4px 12px; border-radius: var(--radius); border: 1px solid var(--border); background: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.85rem; }
+.retailer-logo-btn img { height: 24px; width: auto; max-width: 110px; object-fit: contain; display: block; }
+.retailer-logo-btn.active { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
+.filter-foot { display: flex; justify-content: flex-end; margin-top: 12px; }
+.link-btn { background: none; border: none; color: var(--blue); font-weight: 600; font-size: 0.95rem; }
+
+/* Grid */
+.inventory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 14px; }
+.card { cursor: pointer; display: flex; flex-direction: column; min-width: 0; }
+.card-media { position: relative; aspect-ratio: 1 / 1; border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
+.card:hover .card-media img { transform: scale(1.02); }
+.save-btn { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,0.95); box-shadow: 0 1px 4px rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; color: var(--text); }
+.save-btn.saved { color: var(--blue); }
+.photo-count { position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,0.6); color: #fff; font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+.sold-overlay { position: absolute; inset: 0; background: rgba(255,255,255,0.6); display: flex; align-items: center; justify-content: center; }
+.sold-overlay span { background: var(--text); color: #fff; font-weight: 800; letter-spacing: 1px; padding: 6px 14px; border-radius: 6px; }
+.card-body { padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.price-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.price { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.3px; }
+.off-pill { background: var(--red-soft); color: var(--red); font-weight: 700; font-size: 0.88rem; padding: 3px 10px; border-radius: 12px; white-space: nowrap; }
+.card-title { font-size: 1.02rem; font-weight: 500; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-qty { font-size: 0.85rem; color: var(--muted); }
+.compare { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; font-size: 0.88rem; color: var(--muted); text-decoration: none; margin-top: 2px; min-height: 26px; }
+.compare:hover .compare-label { text-decoration: underline; }
+.compare-label { color: var(--muted); white-space: nowrap; }
+.compare-logo { display: inline-flex; align-items: center; height: 22px; }
+.compare-logo img { height: 20px !important; max-height: 20px !important; width: auto !important; max-width: 90px !important; object-fit: contain; display: block; }
+.compare-logo span { font-weight: 700; color: var(--text); font-size: 0.85rem; }
+.compare s { color: var(--muted); }
+.compare-arrow { color: var(--text); flex-shrink: 0; }
+.grid-note { text-align: center; color: var(--muted); margin-top: 36px; font-size: 0.95rem; }
+.empty-state { text-align: center; padding: 64px 16px; color: var(--muted); }
+.empty-state h2 { color: var(--text); font-size: 1.3rem; margin: 12px 0 6px; }
+.loader { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 48px; }
+
+/* Item detail (Marketplace-style) */
+.detail { position: fixed; inset: 0; z-index: 2000; background: #fff; display: flex; }
+.detail-media { flex: 1; min-width: 0; background: var(--surface); position: relative; display: flex; flex-direction: column; }
+.detail-stage { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; min-height: 0; }
+.detail-stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.detail-close { position: absolute; top: 14px; left: 14px; z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: none; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; }
+.detail-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: none; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; }
+.detail-nav.prev { left: 14px; } .detail-nav.next { right: 14px; }
+.detail-thumbs { display: flex; gap: 8px; justify-content: center; padding: 12px; overflow-x: auto; }
+.detail-thumbs button { width: 56px; height: 56px; border-radius: 6px; border: 2px solid transparent; padding: 0; overflow: hidden; background: #fff; flex-shrink: 0; opacity: 0.7; }
+.detail-thumbs button.active { border-color: var(--blue); opacity: 1; }
+.detail-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.detail-panel { width: 400px; flex-shrink: 0; border-left: 1px solid var(--border); overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.detail-title { font-size: 1.55rem; font-weight: 700; line-height: 1.25; }
+.detail-price { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.detail-price .price { font-size: 1.3rem; }
+.detail-price s { color: var(--muted); font-size: 1rem; }
+.detail-listed { color: var(--muted); font-size: 0.9rem; }
+.detail-actions { display: flex; gap: 8px; }
+.btn-primary { flex: 1; height: 40px; border: none; border-radius: var(--radius); background: var(--blue); color: #fff; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+.btn-primary:hover { background: #166fe5; }
+.btn-primary:disabled { background: #bcc0c4; cursor: not-allowed; }
+.btn-gray { height: 40px; border: none; border-radius: var(--radius); background: #e4e6eb; color: var(--text); font-weight: 600; font-size: 0.98rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; text-decoration: none; }
+.btn-gray:hover { background: #d8dadf; }
+.btn-gray.saved { color: var(--blue); background: var(--blue-soft); }
+.detail-section { border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.detail-section h3 { font-size: 1.1rem; font-weight: 700; }
+.spec { display: grid; grid-template-columns: 110px 1fr; gap: 8px; font-size: 0.95rem; }
+.spec dt { color: var(--muted); }
+.spec dd { font-weight: 500; }
+.status-dot { color: var(--green); font-weight: 600; }
+.status-dot.sold { color: var(--red); }
+.detail-desc { font-size: 0.95rem; line-height: 1.5; }
+.compare-card { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; }
+.compare-card:hover { background: var(--surface); }
+.compare-card .compare-logo img { height: 24px !important; max-height: 24px !important; }
+.compare-card .grow { flex: 1; min-width: 0; }
+.compare-card .small { font-size: 0.82rem; color: var(--muted); }
+.pickup-card { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: var(--radius); background: var(--blue-soft); }
+.pickup-card img { width: 36px; height: 36px; flex-shrink: 0; }
+.pickup-card .small { font-size: 0.85rem; color: var(--muted); }
+.detail-sticky { display: none; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--border); padding: 24px 20px 40px; text-align: center; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.site-footer img { width: 28px; height: 28px; }
+
+@media (max-width: 900px) {
+    .detail { flex-direction: column; overflow-y: auto; }
+    .detail-media { flex: none; }
+    .detail-stage { height: 62vh; flex: none; }
+    .detail-panel { width: 100%; border-left: none; overflow: visible; padding-bottom: 96px; }
+    .detail-thumbs { justify-content: flex-start; }
+    .detail-sticky { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--border); z-index: 2001; }
+    .detail-sticky .btn-primary { height: 44px; }
+    .detail-sticky .btn-gray { height: 44px; }
+}
+@media (max-width: 700px) {
+    .header-inner { height: 60px; padding: 0 16px; gap: 10px; }
+    .header-search { display: none; }
+    .mobile-search { display: block; }
+    .brand img { width: 34px; height: 34px; }
+    .brand-name { font-size: 1.15rem; }
+    .btn-ghost .label { font-size: 0.95rem; }
+    .pickup-banner { background: #fff; border-bottom: none; padding: 4px 16px 0; }
+    .pickup-inner { background: var(--blue-soft); border-radius: 12px; padding: 14px 16px; flex-wrap: nowrap; align-items: center; }
+    .pickup-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .pickup-text .pickup-dot.first { display: none; }
+    .pickup-link { display: none; }
+    .pickup-chev { display: block; }
+    .pickup-details { padding: 12px 20px 4px; }
+    .main { padding: 16px 16px 48px; }
+    .page-title { display: none; }
+    .toolbar { flex-wrap: wrap; }
+    .chips { order: 2; flex-basis: 100%; }
+    .toolbar .tb-right { order: 1; display: flex; gap: 8px; width: 100%; }
+    .toolbar .tb-right > * { flex: 1; }
+    .sort-wrap select { width: 100%; }
+    .inventory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 10px; }
+    .price { font-size: 1.25rem; }
+    .off-pill { font-size: 0.78rem; padding: 2px 8px; }
+    .card-title { font-size: 0.95rem; }
+    .save-btn { width: 36px; height: 36px; top: 8px; right: 8px; }
+    .compare { font-size: 0.8rem; gap: 6px; flex-wrap: wrap; }
+}
+    </style>
 </head>
-
-
 <body>
-    <div class="marketplace-layout">
-        <!-- Header -->
-        <header class="app-header">
-            <div class="logo">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                Spring Clean
-            </div>
-            <button class="btn-secondary" id="header-saved-btn" onclick="toggleSavedTab(!isSavedTab)">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                <span id="saved-text">Saved</span>
-            </button>
-        </header>
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Garage Sale Title & Subtitle Banner -->
-            <header style="text-align: center; margin-bottom: 1.75rem;">
-                <h1 style="font-size: 2.2rem; font-weight: 800; color: #050505; margin-bottom: 0.35rem; letter-spacing: -0.5px;">Garage Sale</h1>
-                <p style="color: #65676b; font-size: 1rem; font-weight: 500;">Premium Items • 40% Off Retail • Instant Pickup</p>
-            </header>
-
-            <!-- Reunion Building Pickup & How It Works Card Banner -->
-            <section class="faq-banner" style="background: #ffffff; border: 1px solid #e4e6eb; border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.03); max-width: 800px; margin-left: auto; margin-right: auto; text-align: center;">
-                <div class="faq-content">
-                    <h2 style="font-size: 1.2rem; font-weight: 700; color: #1877f2; margin-bottom: 0.3rem;">📍 Pick-up: 9 E 4th Street, Tulsa</h2>
-                    <p style="font-size: 0.95rem; color: #050505; font-weight: 600; margin-bottom: 0.6rem;">The Reunion Building • First Floor Mailroom • 9 AM - 5 PM</p>
-                    <button class="faq-toggle" onclick="toggleFaq()" style="background: transparent; border: none; color: #65676b; font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: underline;">How it works ↓</button>
-                </div>
-                <div id="faq-details" class="faq-details force-hide" style="margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e4e6eb; display: flex; flex-direction: column; gap: 0.75rem; text-align: left;">
-                    <div class="faq-step" style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.92rem; font-weight: 600; color: #050505;"><span style="width: 26px; height: 26px; border-radius: 50%; background: #1877f2; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0;">1</span> Choose your items. Click Buy.</div>
-                    <div class="faq-step" style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.92rem; font-weight: 600; color: #050505;"><span style="width: 26px; height: 26px; border-radius: 50%; background: #1877f2; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0;">2</span> Enter your phone # to trigger the gate code.</div>
-                    <div class="faq-step" style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.92rem; font-weight: 600; color: #050505;"><span style="width: 26px; height: 26px; border-radius: 50%; background: #1877f2; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0;">3</span> Pay via Venmo or Zelle. Check your texts for pickup instructions.</div>
-                    <p class="faq-note" style="font-size: 0.82rem; color: #65676b; font-style: italic; margin-top: 0.25rem;">Gate code is sent automatically once payment is verified.</p>
-                </div>
-            </section>
-
-            <!-- Controls Row -->
-            <div class="controls-row">
-                <div class="search-input-wrapper">
-                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    <input type="text" id="search-input" placeholder="Search local finds..." onkeyup="renderInventory()">
-                </div>
-                <div class="search-actions">
-                    <button class="btn-secondary" id="clear-btn" onclick="clearFilters()" style="display: none; color: var(--accent-color); border-color: var(--border-color);">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                        Clear Filters
-                    </button>
-                    <button class="btn-secondary sort-btn" id="sort-btn" onclick="togglePriceSort()">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="14" y2="12"></line><line x1="4" y1="18" x2="8" y2="18"></line></svg> 
-                        <span id="sort-text">Sort: Price</span>
-                    </button>
-                    <button class="btn-secondary filter-btn" id="filter-btn" title="Filters">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-                        <span id="filter-text">Filtered (0)</span>
-                    </button>
+    <header class="app-header">
+        <div class="header-inner">
+            <a class="brand" href="./" aria-label="Reunion Resident home">
+                <img src="reunion-logo.svg" alt="The Reunion Apartments logo">
+                <span class="brand-text">
+                    <span class="brand-name">Reunion Resident</span>
+                    <span class="brand-sub">The Reunion Apartments</span>
+                </span>
+            </a>
+            <div class="header-search">
+                <div class="search-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+                    <input type="search" id="search-input" placeholder="Search items" oninput="syncSearch(this)" autocomplete="off">
                 </div>
             </div>
-
-            <!-- Category Chips -->
-            <div class="category-chips" id="category-chips">
-                <button class="chip active" data-category="All" onclick="setCategory('All')">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                    All
-                </button>
-                <button class="chip" data-category="Storage" onclick="setCategory('Storage')">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-                    Storage
-                </button>
-                <button class="chip" data-category="Acrylic" onclick="setCategory('Acrylic')">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 2 18 2 22 8 12 22 2 8"></polygon></svg>
-                    Acrylic
-                </button>
-                <button class="chip" data-category="Shelves" onclick="setCategory('Shelves')">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-                    Shelves
-                </button>
-                <button class="chip" data-category="Kitchen" onclick="setCategory('Kitchen')">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
-                    Kitchen
-                </button>
-                <button class="chip" data-category="Decor" onclick="setCategory('Decor')">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-4 4-10 0-14-4 4-4 10 0 14z"></path></svg>
-                    Decor
-                </button>
-                <button class="chip" data-category="Collectibles" onclick="setCategory('Collectibles')">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                    Collectibles
-                </button>
-                <button class="chip" data-category="Home" onclick="setCategory('Home')">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                    Home
+            <div class="header-actions">
+                <button class="btn-ghost" id="header-saved-btn" onclick="toggleSavedTab(!isSavedTab)">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path></svg>
+                    <span class="label" id="saved-text">Saved</span>
+                    <span class="saved-count force-hide" id="saved-count">0</span>
                 </button>
             </div>
-            
-                        <!-- Authentic Retailer Vector Logos -->
-            <div class="retailer-row" style="display: flex; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
-                <span style="font-size: 0.8rem; color: var(--text-secondary); margin-right: 0.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Retailer</span>
-                <div class="retailer-logos" style="display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 4px; align-items: center;">
-                    <button class="retailer-logo-btn" data-retailer="Target" onclick="setRetailer('Target')" title="Target" style="height: 40px; padding: 4px 14px; background: #161b22; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="Target-logo-1.png" alt="Target" style="height:26px; width:auto; max-width:130px; display:block; object-fit:contain; border-radius:4px;">
-                    </button>
-                    <button class="retailer-logo-btn" data-retailer="IKEA" onclick="setRetailer('IKEA')" title="IKEA" style="height: 40px; padding: 4px 14px; background: #161b22; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="ikea-logo-new-sq-1.jpg" alt="IKEA" style="height:26px; width:auto; max-width:130px; display:block; object-fit:contain; border-radius:4px;">
-                    </button>
-                    <button class="retailer-logo-btn" data-retailer="The Container Store" onclick="setRetailer('The Container Store')" title="The Container Store" style="height: 40px; padding: 4px 14px; background: #161b22; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="the-container-store-2022-color.png" alt="The Container Store" style="height:26px; width:auto; max-width:130px; display:block; object-fit:contain; border-radius:4px;">
-                    </button>
-                    <button class="retailer-logo-btn" data-retailer="HomeGoods" onclick="setRetailer('HomeGoods')" title="HomeGoods" style="height: 40px; padding: 4px 14px; background: #161b22; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="homegoods-logo-.png" alt="HomeGoods" style="height:26px; width:auto; max-width:130px; display:block; object-fit:contain; border-radius:4px;">
-                    </button>
-                    <button class="retailer-logo-btn" data-retailer="Amazon" onclick="setRetailer('Amazon')" title="Amazon" style="height: 40px; padding: 4px 14px; background: #161b22; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="amazon.png" alt="Amazon" style="height:26px; width:auto; max-width:130px; display:block; object-fit:contain; border-radius:4px;">
-                    </button>
-                    <button class="retailer-logo-btn" data-retailer="Walmart" onclick="setRetailer('Walmart')" title="Walmart" style="height: 40px; padding: 4px 14px; background: #161b22; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="Walmart-Logo-1536x864.png" alt="Walmart" style="height:26px; width:auto; max-width:130px; display:block; object-fit:contain; border-radius:4px;">
-                    </button>
-                    <button class="retailer-logo-btn" data-retailer="Wayfair" onclick="setRetailer('Wayfair')" title="Wayfair" style="height: 40px; padding: 4px 14px; background: #161b22; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="Wayfair_Logo.jpg" alt="Wayfair" style="height:26px; width:auto; max-width:130px; display:block; object-fit:contain; border-radius:4px;">
-                    </button>
-                    <button class="retailer-logo-btn" data-retailer="At Home" onclick="setRetailer('At Home')" title="At Home" style="height: 40px; padding: 4px 14px; background: #161b22; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="at_home_Logo.jpg" alt="At Home" style="height:26px; width:auto; max-width:130px; display:block; object-fit:contain; border-radius:4px;">
-                    </button>
-                    <button class="retailer-logo-btn" data-retailer="Big Lots" onclick="setRetailer('Big Lots')" title="Big Lots" style="height: 40px; padding: 4px 14px; background: #161b22; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="big-lots-logo-vector.png" alt="Big Lots" style="height:26px; width:auto; max-width:130px; display:block; object-fit:contain; border-radius:4px;">
-                    </button>
-                    <button class="retailer-logo-btn" data-retailer="Five Below" onclick="setRetailer('Five Below')" title="Five Below" style="height: 40px; padding: 4px 14px; background: #161b22; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="Five-Below-Logo-Vector.jpg" alt="Five Below" style="height:26px; width:auto; max-width:130px; display:block; object-fit:contain; border-radius:4px;">
-                    </button>
-                    <button class="retailer-logo-btn" data-retailer="Michaels" onclick="setRetailer('Michaels')" title="Michaels" style="height: 40px; padding: 4px 14px; background: #161b22; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="michaels-logo.jpg" alt="Michaels" style="height:26px; width:auto; max-width:130px; display:block; object-fit:contain; border-radius:4px;">
-                    </button>
-                    <button class="retailer-logo-btn" data-retailer="Marshalls" onclick="setRetailer('Marshalls')" title="Marshalls" style="height: 40px; padding: 4px 14px; background: #161b22; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="Marshalls-Logo.wine.png" alt="Marshalls" style="height:26px; width:auto; max-width:130px; display:block; object-fit:contain; border-radius:4px;">
-                    </button>
-                    <button class="retailer-logo-btn" data-retailer="TJ Maxx" onclick="setRetailer('TJ Maxx')" title="TJ Maxx" style="height: 40px; padding: 4px 14px; background: #161b22; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="TJ-Maxx-Emblem.png" alt="TJ Maxx" style="height:26px; width:auto; max-width:130px; display:block; object-fit:contain; border-radius:4px;">
-                    </button>
-                    <button class="retailer-logo-btn" data-retailer="Crate & Barrel" onclick="setRetailer('Crate & Barrel')" title="Crate & Barrel" style="height: 40px; padding: 4px 14px; background: #161b22; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="crate_barrel.png" alt="Crate & Barrel" style="height:26px; width:auto; max-width:130px; display:block; object-fit:contain; border-radius:4px;">
-                    </button>
+        </div>
+        <div class="mobile-search">
+            <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+                <input type="search" id="search-input-mobile" placeholder="Search items" oninput="syncSearch(this)" autocomplete="off">
+            </div>
+        </div>
+    </header>
+
+    <section class="pickup-banner">
+        <div class="pickup-inner" onclick="toggleFaq()" role="button" aria-expanded="false" id="pickup-toggle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            <div class="pickup-text">
+                <span class="pickup-title">Pickup in downtown Tulsa</span>
+                <span class="pickup-meta"><span class="pickup-dot first">&nbsp;•&nbsp;</span>9 E 4th Street · 9 AM–5 PM</span>
+            </div>
+            <button class="pickup-link" type="button">Pickup details</button>
+            <svg class="pickup-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
+        <div id="faq-details" class="pickup-details force-hide">
+            <div class="pickup-step"><b>1</b> Tap an item, then Buy Now and enter your phone number.</div>
+            <div class="pickup-step"><b>2</b> Pay with Venmo, Zelle or Cash App. First to pay claims the item.</div>
+            <div class="pickup-step"><b>3</b> Pick up at The Reunion Building, 9 E 4th St, first floor mailroom, 9 AM–5 PM.</div>
+            <p class="pickup-note">The gate code is texted to you once payment is verified.</p>
+        </div>
+    </section>
+
+    <main class="main">
+        <h1 class="page-title" id="page-title">Available items</h1>
+
+        <div class="toolbar">
+            <div class="chips" id="category-chips">
+                <button class="chip active" data-category="All" onclick="setCategory('All')">All items</button>
+                <button class="chip" data-category="Storage" onclick="setCategory('Storage')">Storage</button>
+                <button class="chip" data-category="Acrylic" onclick="setCategory('Acrylic')">Acrylic</button>
+                <button class="chip" data-category="Shelves" onclick="setCategory('Shelves')">Shelves</button>
+                <button class="chip" data-category="Kitchen" onclick="setCategory('Kitchen')">Kitchen</button>
+                <button class="chip" data-category="Decor" onclick="setCategory('Decor')">Decor</button>
+                <button class="chip" data-category="Collectibles" onclick="setCategory('Collectibles')">Collectibles</button>
+                <button class="chip" data-category="Home" onclick="setCategory('Home')">Home</button>
+            </div>
+            <div class="tb-right" style="display:flex; gap:10px;">
+                <button class="toolbar-btn" id="filter-btn" onclick="toggleFilterPanel()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.4" fill="#fff"/><circle cx="15" cy="17" r="2.4" fill="#fff"/></svg>
+                    <span id="filter-text">Filters</span>
+                </button>
+                <div class="sort-wrap">
+                    <select id="sort-select" onchange="setSort(this.value)" aria-label="Sort by">
+                        <option value="">Sort by</option>
+                        <option value="asc">Price: low to high</option>
+                        <option value="desc">Price: high to low</option>
+                        <option value="discount">Biggest discount</option>
+                    </select>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </div>
             </div>
+        </div>
+        <!-- kept for older JS that references these ids -->
+        <button id="sort-btn" class="force-hide"><span id="sort-text"></span></button>
+        <button id="clear-btn" class="force-hide"></button>
 
-            <!-- Empty State -->
-            <div id="saved-empty-state" class="force-hide" style="padding:4rem; text-align:center; color:var(--text-secondary);">
-                <div style="margin-bottom:1rem; opacity:0.5;">
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                </div>
-                <h2 style="color:var(--text-primary); margin-bottom:0.5rem;">No saved items</h2>
-                <p>You haven't saved any items yet.</p>
-                <button class="btn-secondary" style="margin-top:1.5rem;" onclick="toggleSavedTab(false)">Explore Marketplace</button>
-            </div>
+        <div class="filter-panel force-hide" id="filter-panel">
+            <h3>Retailer</h3>
+            <div class="retailer-logos" id="retailer-logos"></div>
+            <div class="filter-foot"><button class="link-btn" onclick="clearFilters()">Clear all filters</button></div>
+        </div>
 
-            <!-- Inventory Grid -->
-            <div class="inventory-grid" id="inventory-container">
-                <div class="loader">Loading inventory...</div>
-            </div>
-        </main>
-    </div>
+        <div id="saved-empty-state" class="empty-state force-hide">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path></svg>
+            <h2>No saved items yet</h2>
+            <p>Tap the bookmark on any item to save it here.</p>
+            <button class="btn-gray" style="margin-top:16px;" onclick="toggleSavedTab(false)">Browse items</button>
+        </div>
+
+        <div class="inventory-grid" id="inventory-container">
+            <div class="loader">Loading items…</div>
+        </div>
+        <p class="grid-note" id="grid-note">Select an item for details and pickup.</p>
+    </main>
+
+    <footer class="site-footer">
+        <img src="reunion-logo.svg" alt="">
+        <div><b style="color:#050505;">Reunion Resident</b> · The Reunion Building, 9 E 4th St, Tulsa, OK 74103</div>
+    </footer>
+
+    <!-- Item detail -->
+    <div class="detail force-hide" id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title"></div>
 
 <script>
 
@@ -2217,6 +1504,311 @@ body {
     
 
 </script>
+<script>
+// ===== Reunion Resident marketplace UI =====
+Object.assign(retailerDomains, {
+    'worldmarket.com': 'World Market',
+    'ethanallen.com': 'Ethan Allen',
+    'homary.com': 'Homary',
+    'bedbathandbeyond.com': 'Bed Bath & Beyond',
+    'ebay.com': 'eBay',
+    'interiorhomescapes.com': 'Interior HomeScapes',
+    'auctionninja.com': 'Auction Ninja',
+    'target.com': 'Target'
+});
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let detailId = null;
+let detailIdx = 0;
+
+function money(v) {
+    const n = Number(v) || 0;
+    return '$' + (Number.isInteger(n) ? n.toString() : n.toFixed(2));
+}
+function origValue(item) {
+    if (!item.originalPrice || item.originalPrice === 'N/A') return 0;
+    return parseFloat(String(item.originalPrice).replace(/[^0-9.]/g, '')) || 0;
+}
+function discountPct(item) {
+    const o = origValue(item);
+    return o > item.price ? Math.round((1 - item.price / o) * 100) : 0;
+}
+function hasLink(item) {
+    return item.link && item.link !== '#' && /^https?:/i.test(item.link);
+}
+function logoHtml(retailer) {
+    if (RETAILER_LOGOS[retailer]) return `<img src="${RETAILER_LOGOS[retailer]}" alt="${esc(retailer)}">`;
+    return `<span>${esc(retailer && retailer !== 'Other' ? retailer : 'Retailer')}</span>`;
+}
+const BOOKMARK = (filled) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path></svg>`;
+const ARROW = `<svg class="compare-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>`;
+
+function syncSearch(el) {
+    const v = el.value;
+    ['search-input', 'search-input-mobile'].forEach(id => {
+        const o = document.getElementById(id);
+        if (o && o !== el) o.value = v;
+    });
+    renderInventory();
+}
+
+function toggleFaq() {
+    const d = document.getElementById('faq-details');
+    d.classList.toggle('force-hide');
+    document.getElementById('pickup-toggle').setAttribute('aria-expanded', String(!d.classList.contains('force-hide')));
+}
+
+function toggleFilterPanel() {
+    document.getElementById('filter-panel').classList.toggle('force-hide');
+}
+
+function buildRetailerFilters() {
+    const wrap = document.getElementById('retailer-logos');
+    if (!wrap) return;
+    const names = [...new Set(inventory.map(i => i.retailer).filter(r => r && r !== 'Other'))].sort();
+    wrap.innerHTML = names.map(r => `<button class="retailer-logo-btn ${selectedRetailer === r ? 'active' : ''}" data-retailer="${esc(r)}" title="${esc(r)}" onclick="setRetailer(this.dataset.retailer)">${logoHtml(r)}</button>`).join('');
+}
+
+function setSort(v) {
+    priceSort = v || null;
+    renderInventory();
+}
+
+function clearFilters() {
+    ['search-input', 'search-input-mobile'].forEach(id => { const o = document.getElementById(id); if (o) o.value = ''; });
+    selectedCategory = 'All';
+    selectedRetailer = 'All';
+    priceSort = null;
+    document.getElementById('sort-select').value = '';
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.category === 'All'));
+    renderInventory();
+}
+
+function toggleSavedTab(state) {
+    isSavedTab = state;
+    document.getElementById('header-saved-btn').classList.toggle('active', state);
+    document.getElementById('page-title').textContent = state ? 'Saved items' : 'Available items';
+    closeDetail(true);
+    renderInventory();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleSaved(id, event) {
+    if (event) { event.stopPropagation(); event.preventDefault(); }
+    savedItemIds = savedItemIds.includes(id) ? savedItemIds.filter(i => i !== id) : [...savedItemIds, id];
+    localStorage.setItem('savedItemIds', JSON.stringify(savedItemIds));
+    renderInventory();
+    if (detailId === id) renderDetail();
+}
+
+function updateSavedCount() {
+    const n = savedItemIds.filter(id => inventory.some(i => i.id === id)).length;
+    const el = document.getElementById('saved-count');
+    el.textContent = n;
+    el.classList.toggle('force-hide', n === 0);
+}
+
+function renderInventory() {
+    const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+    searchQuery = q;
+    let list = inventory.filter(item => {
+        const text = `${item.name} ${item.categories.join(' ')} ${item.condition} ${item.desc} ${item.retailer}`.toLowerCase();
+        return (!q || text.includes(q))
+            && (selectedCategory === 'All' || item.categories.includes(selectedCategory))
+            && (!isSavedTab || savedItemIds.includes(item.id))
+            && (selectedRetailer === 'All' || item.retailer === selectedRetailer);
+    });
+    // Available first, sold last
+    list.sort((a, b) => (a.status === 'Available' ? 0 : 1) - (b.status === 'Available' ? 0 : 1));
+    if (priceSort === 'asc') list.sort((a, b) => a.price - b.price);
+    else if (priceSort === 'desc') list.sort((a, b) => b.price - a.price);
+    else if (priceSort === 'discount') list.sort((a, b) => discountPct(b) - discountPct(a));
+
+    const active = (q ? 1 : 0) + (selectedCategory !== 'All' ? 1 : 0) + (selectedRetailer !== 'All' ? 1 : 0);
+    const fb = document.getElementById('filter-btn');
+    fb.classList.toggle('active', selectedRetailer !== 'All');
+    document.getElementById('filter-text').textContent = selectedRetailer !== 'All' ? 'Filters (1)' : 'Filters';
+    buildRetailerFilters();
+    updateSavedCount();
+
+    const container = document.getElementById('inventory-container');
+    const empty = document.getElementById('saved-empty-state');
+    const note = document.getElementById('grid-note');
+    if (isSavedTab && list.length === 0) {
+        container.style.display = 'none';
+        note.style.display = 'none';
+        empty.classList.remove('force-hide');
+        return;
+    }
+    container.style.display = 'grid';
+    empty.classList.add('force-hide');
+    if (list.length === 0) {
+        note.style.display = 'none';
+        container.innerHTML = `<div class="loader">No items match${active ? ` your filters. <button class="link-btn" onclick="clearFilters()">Clear filters</button>` : '.'}</div>`;
+        return;
+    }
+    note.style.display = '';
+
+    container.innerHTML = list.map(item => {
+        const saved = savedItemIds.includes(item.id);
+        const pct = discountPct(item);
+        const orig = origValue(item);
+        const sold = item.status !== 'Available';
+        const qty = parseInt(item.qty) || 1;
+        const cover = item.photos[0] || item.rawImg1;
+        const compare = hasLink(item)
+            ? `<a class="compare" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"><span class="compare-label">Compare price</span><span class="compare-logo">${logoHtml(item.retailer)}</span>${orig > item.price ? `<s>${money(orig)}</s>` : ''}${ARROW}</a>`
+            : (orig > item.price ? `<div class="compare"><span class="compare-label">Retail</span><s>${money(orig)}</s></div>` : '');
+        return `
+        <article class="card" onclick="openDetail('${item.id}')" tabindex="0" onkeydown="if(event.key==='Enter')openDetail('${item.id}')">
+            <div class="card-media">
+                <img src="${esc(cover)}" alt="${esc(item.name)}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x600/f0f2f5/65676b?text=Photo+coming+soon'">
+                <button class="save-btn ${saved ? 'saved' : ''}" title="${saved ? 'Saved' : 'Save'}" aria-label="${saved ? 'Unsave' : 'Save'} ${esc(item.name)}" onclick="toggleSaved('${item.id}', event)">${BOOKMARK(saved)}</button>
+                ${item.photos.length > 1 ? `<span class="photo-count">1/${item.photos.length}</span>` : ''}
+                ${sold ? `<div class="sold-overlay"><span>SOLD</span></div>` : ''}
+            </div>
+            <div class="card-body">
+                <div class="price-row"><span class="price">${sold ? 'Sold' : money(item.price)}</span>${pct > 0 && !sold ? `<span class="off-pill">${pct}% off</span>` : ''}</div>
+                <div class="card-title">${esc(item.name)}</div>
+                ${qty > 1 && !sold ? `<div class="card-qty">${qty} available</div>` : ''}
+                ${compare}
+            </div>
+        </article>`;
+    }).join('');
+}
+
+// ----- Detail view -----
+function openDetail(id, fromHistory) {
+    const item = inventory.find(i => i.id === id);
+    if (!item) return;
+    detailId = id;
+    detailIdx = 0;
+    renderDetail();
+    const d = document.getElementById('detail');
+    d.classList.remove('force-hide');
+    d.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    if (!fromHistory) history.pushState({ item: id }, '', '#' + id);
+}
+function closeDetail(silent) {
+    const d = document.getElementById('detail');
+    if (d.classList.contains('force-hide')) return;
+    d.classList.add('force-hide');
+    document.body.style.overflow = '';
+    detailId = null;
+    if (!silent && location.hash) history.back();
+    else if (silent && location.hash) history.replaceState(null, '', location.pathname + location.search);
+}
+window.addEventListener('popstate', () => {
+    const id = location.hash.slice(1);
+    if (id && inventory.some(i => i.id === id)) openDetail(id, true);
+    else if (detailId) closeDetail(true);
+});
+function detailGo(delta, event) {
+    if (event) event.stopPropagation();
+    const item = inventory.find(i => i.id === detailId);
+    if (!item) return;
+    const n = item.photos.length;
+    detailIdx = (detailIdx + delta + n) % n;
+    renderDetail();
+}
+function detailSet(i) { detailIdx = i; renderDetail(); }
+
+function renderDetail() {
+    const item = inventory.find(i => i.id === detailId);
+    if (!item) return;
+    const saved = savedItemIds.includes(item.id);
+    const pct = discountPct(item);
+    const orig = origValue(item);
+    const sold = item.status !== 'Available';
+    const qty = parseInt(item.qty) || 1;
+    const photo = item.photos[detailIdx] || item.photos[0];
+    const multi = item.photos.length > 1;
+    const dims = item.dimensions && item.dimensions !== 'N/A' ? item.dimensions : (item.size && item.size !== 'N/A' ? item.size : '');
+    const sms = `sms:832-382-1675?body=${encodeURIComponent('Hi, is the "' + item.name + '" still available?')}`;
+    const buyBtn = `<button class="btn-primary" onclick="openBuyModal('${item.id}')" ${sold ? 'disabled' : ''}>${sold ? 'Sold' : 'Buy now · ' + money(item.price)}</button>`;
+    const msgBtn = `<a class="btn-gray" href="${sms}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.14.26.35.27.57l.05 1.78a.8.8 0 0 0 1.12.71l1.98-.87a.8.8 0 0 1 .53-.04c.91.25 1.87.38 2.91.38 5.64 0 10-4.13 10-9.7S17.64 2 12 2z"/></svg>Message</a>`;
+    const saveBtn = `<button class="btn-gray ${saved ? 'saved' : ''}" onclick="toggleSaved('${item.id}', event)" aria-label="${saved ? 'Unsave' : 'Save'}">${BOOKMARK(saved)}</button>`;
+
+    document.getElementById('detail').innerHTML = `
+        <div class="detail-media">
+            <button class="detail-close" onclick="closeDetail()" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            <div class="detail-stage" id="detail-stage">
+                <img src="${esc(photo)}" alt="${esc(item.name)}" onclick="openLightbox('${item.id}', ${detailIdx}, event)" style="cursor:zoom-in" onerror="this.onerror=null;this.src='https://placehold.co/800x800/f0f2f5/65676b?text=Photo+coming+soon'">
+                ${multi ? `<button class="detail-nav prev" onclick="detailGo(-1, event)" aria-label="Previous photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+                <button class="detail-nav next" onclick="detailGo(1, event)" aria-label="Next photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg></button>` : ''}
+            </div>
+            ${multi ? `<div class="detail-thumbs">${item.photos.map((p, i) => `<button class="${i === detailIdx ? 'active' : ''}" onclick="detailSet(${i})" aria-label="Photo ${i + 1}"><img src="${esc(p)}" alt=""></button>`).join('')}</div>` : ''}
+        </div>
+        <aside class="detail-panel">
+            <h2 class="detail-title" id="detail-title">${esc(item.name)}</h2>
+            <div class="detail-price">
+                <span class="price">${sold ? 'Sold' : money(item.price)}</span>
+                ${orig > item.price ? `<s>${money(orig)}</s>` : ''}
+                ${pct > 0 && !sold ? `<span class="off-pill">${pct}% off</span>` : ''}
+            </div>
+            <div class="detail-listed">Listed at The Reunion · Downtown Tulsa, OK${qty > 1 ? ` · ${qty} available` : ''}</div>
+            <div class="detail-actions">${buyBtn}${msgBtn}${saveBtn}</div>
+
+            ${hasLink(item) ? `
+            <a class="compare-card" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">
+                <span class="compare-logo">${logoHtml(item.retailer)}</span>
+                <span class="grow"><b>Compare price</b><br><span class="small">${orig > item.price ? `${money(orig)} at ${esc(item.retailer !== 'Other' ? item.retailer : 'retail')} · you save ${money(orig - item.price)}` : 'See the original listing'}</span></span>
+                ${ARROW}
+            </a>` : ''}
+
+            <div class="detail-section">
+                <h3>Details</h3>
+                <dl class="spec">
+                    <dt>Condition</dt><dd>${esc(item.condition || 'Used')}</dd>
+                    ${dims ? `<dt>Dimensions</dt><dd>${esc(dims)}</dd>` : ''}
+                    ${item.height && item.height !== 'N/A' ? `<dt>Height</dt><dd>${esc(item.height)}</dd>` : ''}
+                    <dt>Quantity</dt><dd>${qty}</dd>
+                    <dt>Category</dt><dd>${esc(item.categories.filter(c => c !== 'Home').join(', ') || 'Home')}</dd>
+                    <dt>Status</dt><dd><span class="status-dot ${sold ? 'sold' : ''}">● ${esc(item.status)}</span></dd>
+                </dl>
+                <p class="detail-desc">${esc(item.desc)}</p>
+            </div>
+
+            <div class="detail-section">
+                <h3>Pickup</h3>
+                <div class="pickup-card">
+                    <img src="reunion-logo.svg" alt="">
+                    <div><b>The Reunion Building</b><br>9 E 4th Street, Tulsa · First floor mailroom<br><span class="small">9 AM–5 PM · Gate code is texted after payment</span></div>
+                </div>
+            </div>
+        </aside>
+        <div class="detail-sticky">${buyBtn}${msgBtn}${saveBtn}</div>`;
+
+    // swipe on mobile
+    const stage = document.getElementById('detail-stage');
+    if (multi && stage) {
+        let sx = 0;
+        stage.addEventListener('touchstart', e => { sx = e.changedTouches[0].screenX; }, { passive: true });
+        stage.addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].screenX - sx;
+            if (Math.abs(dx) > 40) detailGo(dx < 0 ? 1 : -1);
+        }, { passive: true });
+    }
+}
+
+document.addEventListener('keydown', e => {
+    if (!detailId) return;
+    const lb = document.getElementById('lightbox-modal');
+    const buy = document.getElementById('buy-modal');
+    if ((lb && lb.style.display === 'flex') || (buy && buy.style.display === 'flex')) return;
+    if (e.key === 'Escape') closeDetail();
+    if (e.key === 'ArrowRight') detailGo(1);
+    if (e.key === 'ArrowLeft') detailGo(-1);
+});
+
+// Open an item directly from a shared link (#item-12) once inventory loads
+(function waitForInventory() {
+    if (!inventory.length) return setTimeout(waitForInventory, 150);
+    const id = location.hash.slice(1);
+    if (id && inventory.some(i => i.id === id)) { history.replaceState(null, '', location.pathname + location.search); openDetail(id); }
+})();
+</script>
 
     <!-- Full-Screen Image Lightbox Modal -->
     <div id="lightbox-modal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 9999; flex-direction: column; align-items: center; justify-content: center; backdrop-filter: blur(8px);" onclick="closeLightbox()">
@@ -2330,4 +1922,3 @@ body {
     </div>
 
 </body>
-</html>
