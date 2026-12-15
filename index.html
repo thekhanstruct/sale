@@ -113,17 +113,18 @@ a { color: inherit; }
 .mobile-search { display: none; padding: 0 16px 12px; }
 
 /* Pickup banner */
-.pickup-banner { background: var(--blue-soft); border-bottom: 1px solid #d4e3fb; }
-.pickup-inner { max-width: 1440px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; cursor: pointer; }
-.pickup-inner > svg { color: var(--blue); flex-shrink: 0; }
-.pickup-title { font-weight: 700; font-size: 1rem; }
-.pickup-meta { color: var(--text); font-size: 0.95rem; }
-.pickup-dot { color: var(--muted); }
-.pickup-link { margin-left: auto; color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; background: none; border: none; font-size: 0.95rem; }
-.pickup-chev { display: none; margin-left: auto; color: var(--text); }
-.pickup-details { max-width: 1440px; margin: 0 auto; padding: 0 20px 16px 56px; display: grid; gap: 10px; }
-.pickup-step { display: flex; gap: 10px; align-items: center; font-size: 0.93rem; font-weight: 500; }
-.pickup-step b { width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 0.78rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pickup-banner { max-width: 1440px; margin: 0 auto; padding: 16px 20px 0; }
+.pickup-inner { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--border, #dadde1); border-radius: 8px; background: #fff; cursor: pointer; }
+.pickup-inner:hover { background: #f7f8fa; }
+.pickup-icon { width: 40px; height: 40px; border-radius: 50%; background: #e4e6eb; color: #050505; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pickup-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.pickup-title { font-weight: 600; font-size: 15px; color: #050505; }
+.pickup-meta { color: #65676b; font-size: 13px; }
+.pickup-chev { margin-left: auto; color: #65676b; flex-shrink: 0; transition: transform .15s; }
+#pickup-toggle[aria-expanded="true"] .pickup-chev { transform: rotate(90deg); }
+.pickup-details { padding: 12px 16px 4px; display: grid; gap: 10px; }
+.pickup-step { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.4; color: #050505; }
+.pickup-step b { width: 24px; height: 24px; border-radius: 50%; background: #e4e6eb; color: #050505; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .pickup-note { font-size: 0.85rem; color: var(--muted); }
 
 /* Hero */
@@ -230,7 +231,7 @@ a { color: inherit; }
 .compare-card .compare-logo img { height: 24px !important; max-height: 24px !important; }
 .compare-card .grow { flex: 1; min-width: 0; }
 .compare-card .small { font-size: 0.82rem; color: var(--muted); }
-.pickup-card { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: var(--radius); background: var(--blue-soft); }
+.pickup-card { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 8px; border: 1px solid var(--border, #dadde1); background: #fff; }
 .pickup-card img { width: 36px; height: 36px; flex-shrink: 0; }
 .pickup-card .small { font-size: 0.85rem; color: var(--muted); }
 .detail-sticky { display: none; }
@@ -257,12 +258,7 @@ a { color: inherit; }
     .brand img { width: 34px; height: 34px; }
     .brand-name { font-size: 1.15rem; }
     .btn-ghost .label { font-size: 0.95rem; }
-    .pickup-banner { background: #fff; border-bottom: none; padding: 4px 16px 0; }
-    .pickup-inner { background: var(--blue-soft); border-radius: 12px; padding: 14px 16px; flex-wrap: nowrap; align-items: center; }
-    .pickup-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .pickup-text .pickup-dot.first { display: none; }
-    .pickup-link { display: none; }
-    .pickup-chev { display: block; }
+    .pickup-banner { padding: 8px 16px 0; }
     .pickup-details { padding: 12px 20px 4px; }
     .main { padding: 16px 16px 48px; }
     .page-title { display: none; }
@@ -315,7 +311,7 @@ a { color: inherit; }
     <section class="hero" aria-label="The Reunion Building">
         <div class="hero-bg"></div>
         <div class="hero-inner">
-            <span class="hero-kicker"><img src="reunion-logo.svg" alt="" width="22" height="22">The Reunion · Est. 1917</span>
+            <span class="hero-kicker"><img src="reunion-logo.svg" alt="" width="22" height="22">The Reunion</span>
             <h2>Reunion Resident Marketplace</h2>
             <p>Furniture, decor and home goods from your neighbors. Pick up downstairs.</p>
         </div>
@@ -323,12 +319,11 @@ a { color: inherit; }
 
     <section class="pickup-banner">
         <div class="pickup-inner" onclick="toggleFaq()" role="button" aria-expanded="false" id="pickup-toggle">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            <span class="pickup-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
             <div class="pickup-text">
-                <span class="pickup-title">Pickup in downtown Tulsa</span>
-                <span class="pickup-meta"><span class="pickup-dot first">&nbsp;•&nbsp;</span>9 E 4th Street · 9 AM–5 PM</span>
+                <span class="pickup-title">Pick up in downtown Tulsa</span>
+                <span class="pickup-meta">The Reunion, 9 E. 4th St.</span>
             </div>
-            <button class="pickup-link" type="button">Pickup details</button>
             <svg class="pickup-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </div>
         <div id="faq-details" class="pickup-details force-hide">
