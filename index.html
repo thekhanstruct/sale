@@ -66,6 +66,16 @@ a { color: inherit; }
 .pickup-step b { width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 0.78rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .pickup-note { font-size: 0.85rem; color: var(--muted); }
 
+/* Hero */
+.hero { position: relative; height: 300px; overflow: hidden; background: #fff; }
+.hero-bg { position: absolute; inset: 0; background: url('images/reunion-hero.jpg') center 62% / cover no-repeat; opacity: 0.55; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.55) 55%, #fff 100%); }
+.hero-inner { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; height: 100%; padding: 0 20px 28px; display: flex; flex-direction: column; justify-content: flex-end; }
+.hero-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 700; color: var(--reunion); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+.hero h2 { font-size: 2.6rem; font-weight: 800; letter-spacing: -1px; line-height: 1.05; }
+.hero p { font-size: 1.05rem; color: #3a3b3c; margin-top: 8px; font-weight: 500; }
+@media (max-width: 700px) { .hero { height: 220px; } .hero h2 { font-size: 1.9rem; } .hero p { font-size: 0.95rem; } .hero-inner { padding: 0 16px 18px; } }
+
 /* Main */
 .main { max-width: 1440px; margin: 0 auto; padding: 24px 20px 64px; }
 .page-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 18px; }
@@ -85,8 +95,9 @@ a { color: inherit; }
 .filter-panel { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
 .filter-panel h3 { font-size: 0.85rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 10px; }
 .retailer-logos { display: flex; flex-wrap: wrap; gap: 8px; }
-.retailer-logo-btn { height: 40px; padding: 4px 12px; border-radius: var(--radius); border: 1px solid var(--border); background: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.85rem; }
-.retailer-logo-btn img { height: 24px; width: auto; max-width: 110px; object-fit: contain; display: block; }
+.retailer-logo-btn { width: 150px; height: 56px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border); background: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.85rem; }
+.retailer-logo-btn:hover { border-color: #bcc0c4; }
+.retailer-logo-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .retailer-logo-btn.active { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
 .filter-foot { display: flex; justify-content: flex-end; margin-top: 12px; }
 .link-btn { background: none; border: none; color: var(--blue); font-weight: 600; font-size: 0.95rem; }
@@ -112,7 +123,7 @@ a { color: inherit; }
 .compare:hover .compare-label { text-decoration: underline; }
 .compare-label { color: var(--muted); white-space: nowrap; }
 .compare-logo { display: inline-flex; align-items: center; height: 22px; }
-.compare-logo img { height: 20px !important; max-height: 20px !important; width: auto !important; max-width: 90px !important; object-fit: contain; display: block; }
+.compare-logo img { height: 26px !important; max-height: 26px !important; width: 78px !important; max-width: 78px !important; object-fit: contain; display: block; }
 .compare-logo span { font-weight: 700; color: var(--text); font-size: 0.85rem; }
 .compare s { color: var(--muted); }
 .compare-arrow { color: var(--text); flex-shrink: 0; }
@@ -239,6 +250,15 @@ a { color: inherit; }
             </div>
         </div>
     </header>
+
+    <section class="hero" aria-label="The Reunion Building">
+        <div class="hero-bg"></div>
+        <div class="hero-inner">
+            <span class="hero-kicker"><img src="reunion-logo.svg" alt="" width="22" height="22">The Reunion · Est. 1917</span>
+            <h2>Reunion Resident Marketplace</h2>
+            <p>Furniture, decor and home goods from your neighbors. Pick up downstairs.</p>
+        </div>
+    </section>
 
     <section class="pickup-banner">
         <div class="pickup-inner" onclick="toggleFaq()" role="button" aria-expanded="false" id="pickup-toggle">
@@ -1517,6 +1537,8 @@ Object.assign(retailerDomains, {
     'target.com': 'Target'
 });
 
+const LOGO_SLUGS = {'Amazon':'amazon','At Home':'athome','Bed Bath & Beyond':'bedbathbeyond','eBay':'ebay','Five Below':'fivebelow','The Home Depot':'thehomedepot','IKEA':'ikea',"Lowe's":'lowes','Michaels':'michaels','Target':'target','Walmart':'walmart','Wayfair':'wayfair','World Market':'worldmarket','Homary':'homary','Auction Ninja':'auctionninja','Interior HomeScapes':'interiorhomescapes','Ethan Allen':'ethanallen','Big Lots':'biglots','The Container Store':'thecontainerstore','HomeGoods':'homegoods','Marshalls':'marshalls','TJ Maxx':'tjmaxx','Crate & Barrel':'cratebarrel'};
+for (const [k, v] of Object.entries(LOGO_SLUGS)) RETAILER_LOGOS[k] = 'images/logos/' + v + '.png';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let detailId = null;
 let detailIdx = 0;
