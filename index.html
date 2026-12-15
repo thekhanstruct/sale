@@ -31,7 +31,46 @@ body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helv
 button { font-family: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; }
 .force-hide { display: none !important; }
-@media (max-width: 700px) { #buy-modal { align-items: flex-start !important; padding-top: 12vh; } #buy-modal input { font-size: 16px !important; } }
+/* Buy flow */
+.bm-overlay { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.5); align-items: center; justify-content: center; padding: 16px; }
+.bm-sheet { width: 100%; max-width: 440px; max-height: calc(100vh - 32px); overflow-y: auto; background: #fff; border-radius: 12px; box-shadow: 0 12px 28px rgba(0,0,0,.2), 0 2px 4px rgba(0,0,0,.1); text-align: left; }
+.bm-head { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; gap: 8px; padding: 12px 12px; border-bottom: 1px solid var(--border, #dadde1); position: sticky; top: 0; background: #fff; z-index: 1; }
+.bm-head h3 { font-size: 17px; font-weight: 700; text-align: center; color: #050505; }
+.bm-icon { width: 36px; height: 36px; border-radius: 50%; border: none; background: #e4e6eb; color: #050505; display: flex; align-items: center; justify-content: center; }
+.bm-icon:hover { background: #d8dadf; }
+.bm-body { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.bm-item { display: flex; align-items: center; gap: 12px; }
+.bm-item img { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; background: #f0f2f5; flex-shrink: 0; }
+.bm-item-name { font-size: 15px; font-weight: 600; color: #050505; line-height: 1.3; }
+.bm-item-price { font-size: 15px; color: #65676b; margin-top: 2px; }
+.bm-label { display: block; font-size: 15px; font-weight: 600; color: #050505; margin-bottom: 8px; }
+.bm-input { width: 100%; height: 48px; padding: 0 14px; border-radius: 8px; border: 1px solid #ccd0d5; font-size: 16px; color: #050505; outline: none; font-family: inherit; }
+.bm-input:focus { border-color: var(--blue, #1877f2); box-shadow: 0 0 0 1px var(--blue, #1877f2); }
+.bm-input-error, .bm-input-error:focus { border-color: #e41e3f; box-shadow: 0 0 0 1px #e41e3f; }
+.bm-error { color: #e41e3f; font-size: 13px; margin-top: 6px; }
+.bm-hint { font-size: 13px; color: #65676b; line-height: 1.4; margin-top: 8px; }
+.bm-actions { display: flex; gap: 8px; margin-top: 16px; }
+.bm-actions-split { flex-direction: column; }
+.bm-btn { display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; border-radius: 6px; border: none; font-size: 15px; font-weight: 600; text-decoration: none; width: 100%; font-family: inherit; }
+.bm-btn-primary { background: var(--blue, #1877f2); color: #fff; }
+.bm-btn-primary:hover { background: #166fe5; }
+.bm-btn-secondary { background: #e4e6eb; color: #050505; }
+.bm-btn-secondary:hover { background: #d8dadf; }
+.bm-methods { display: flex; flex-direction: column; border: 1px solid #dadde1; border-radius: 8px; overflow: hidden; }
+.bm-method { display: flex; align-items: center; gap: 12px; padding: 12px; border: none; background: #fff; text-align: left; color: #65676b; }
+.bm-method + .bm-method { border-top: 1px solid #dadde1; }
+.bm-method:hover { background: #f2f2f2; }
+.bm-method img { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+.bm-method-text { flex: 1; display: flex; flex-direction: column; }
+.bm-method-text b { font-size: 15px; font-weight: 600; color: #050505; }
+.bm-method-text span { font-size: 13px; color: #65676b; }
+.bm-pay-head { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-top: 1px solid #dadde1; border-bottom: 1px solid #dadde1; font-size: 15px; color: #65676b; }
+.bm-pay-head b { font-size: 17px; color: #050505; }
+.bm-steps { list-style: none; counter-reset: s; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.bm-steps li { counter-increment: s; display: flex; gap: 12px; font-size: 15px; line-height: 1.4; color: #050505; }
+.bm-steps li::before { content: counter(s); width: 24px; height: 24px; border-radius: 50%; background: #e4e6eb; color: #050505; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.bm-steps b { font-weight: 600; white-space: nowrap; }
+@media (max-width: 700px) { .bm-overlay { align-items: flex-start; padding: 8vh 12px 12px; } .bm-sheet { max-height: 84vh; } }
 
 /* Header */
 .app-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
@@ -186,6 +225,7 @@ a { color: inherit; }
     .detail-stage { height: 62vh; flex: none; }
     .detail-panel { width: 100%; border-left: none; overflow: visible; padding-bottom: 96px; }
     .detail-thumbs { justify-content: flex-start; }
+    .detail-actions { display: none; }
     .detail-sticky { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--border); z-index: 2001; }
     .detail-sticky .btn-primary { height: 44px; }
     .detail-sticky .btn-gray { height: 44px; }
@@ -1331,10 +1371,9 @@ a { color: inherit; }
             
             const modal = document.getElementById('buy-modal');
             document.getElementById('modal-item-name').innerText = selectedItem.name;
-            document.getElementById('modal-stage-1').classList.remove('force-hide');
-            document.getElementById('modal-stage-2').classList.add('force-hide');
-            const stage3 = document.getElementById('modal-stage-3');
-            if(stage3) stage3.classList.add('force-hide');
+            document.getElementById('bm-price').innerText = '$' + (Number.isInteger(selectedItem.price) ? selectedItem.price : selectedItem.price.toFixed(2));
+            document.getElementById('bm-thumb').src = selectedItem.photos[0] || '';
+            showBuyStage(1);
             
             modal.classList.remove('force-hide');
             modal.style.display = 'flex';
@@ -1358,16 +1397,11 @@ a { color: inherit; }
             selectedItem = null;
             document.getElementById('buyer-phone').value = '';
             document.getElementById('phone-error').style.display = "none";
-            document.getElementById('buyer-phone').style.border = "1px solid #e4e6eb";
-            document.body.style.overflow = '';
+            document.getElementById('buyer-phone').classList.remove('bm-input-error');
+            if (!detailId) document.body.style.overflow = '';
         }
 
-        function goToStage1() {
-            document.getElementById('modal-stage-1').classList.remove('force-hide');
-            document.getElementById('modal-stage-2').classList.add('force-hide');
-            const stage3 = document.getElementById('modal-stage-3');
-            if (stage3) stage3.classList.add('force-hide');
-        }
+        function goToStage1() { showBuyStage(1); }
 
         function goToStage2() {
             const phoneInput = document.getElementById('buyer-phone');
@@ -1375,15 +1409,14 @@ a { color: inherit; }
             const phone = phoneInput.value.trim();
 
             if (!phone) {
-                phoneInput.style.border = "2px solid #e41e3f";
+                phoneInput.classList.add('bm-input-error');
                 errorMsg.style.display = "block";
                 return;
             }
-            phoneInput.style.border = "1px solid #e4e6eb";
+            phoneInput.classList.remove('bm-input-error');
             errorMsg.style.display = "none";
-
-            document.getElementById('modal-stage-1').classList.add('force-hide');
-            document.getElementById('modal-stage-2').classList.remove('force-hide');
+            phoneInput.blur();
+            showBuyStage(2);
         }
 
         function processPayment(method) {
@@ -1414,122 +1447,52 @@ a { color: inherit; }
                 })
             }).catch(e => console.log(e));
 
-            // Switch to Stage 3 (Instructions)
-            document.getElementById('modal-stage-2').classList.add('force-hide');
-            document.getElementById('modal-stage-3').classList.remove('force-hide');
-
-            const instructionBox = document.getElementById('instruction-content');
+            showBuyStage(3);
+            const box = document.getElementById('instruction-content');
+            const steps = list => '<ol class="bm-steps">' + list.map(t => `<li><span>${t}</span></li>`).join('') + '</ol>';
 
             if (method === 'venmo') {
                 const venmoUrl = `https://venmo.com/u/Zainer23?txn=pay&amount=${selectedItem.price}&note=${note}`;
-                instructionBox.innerHTML = `
-                    <div style="background: #f0f7ff; border: 1.5px solid #008CFF; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem;">
-                        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #cce5ff; padding-bottom: 0.75rem;">
-                            <div style="display: flex; align-items: center; gap: 0.6rem;">
-                                <img src="images/venmo_logo.png" alt="Venmo" style="width: 32px; height: 32px; border-radius: 6px; object-fit: cover;">
-                                <span style="font-size: 1.1rem; font-weight: 800; color: #008CFF;">Venmo Payment</span>
-                            </div>
-                            <span style="font-size: 1.2rem; font-weight: 800; color: #050505;">${itemPriceFormatted}</span>
-                        </div>
-
-                        <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.92rem; color: #050505;">
-                            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
-                                <span style="width: 24px; height: 24px; border-radius: 50%; background: #008CFF; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px;">1</span>
-                                <div>Redirecting to Venmo to pay <b>${itemPriceFormatted}</b> to <b>@Zainer23</b>.</div>
-                            </div>
-                            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
-                                <span style="width: 24px; height: 24px; border-radius: 50%; background: #008CFF; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px;">2</span>
-                                <div>Ensure payment note includes your phone number: <b>${phone}</b>.</div>
-                            </div>
-                            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
-                                <span style="width: 24px; height: 24px; border-radius: 50%; background: #008CFF; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px;">3</span>
-                                <div>Once payment is verified, Zain will text you the gate code and mark the listing as <b>SOLD</b>.</div>
-                            </div>
-                        </div>
-
-                        <div style="background: #ffffff; border: 1px solid #cce5ff; border-radius: 8px; padding: 0.75rem; font-size: 0.82rem; color: #008CFF; font-weight: 600; text-align: center;">
-                            ⚡ <b>First to Pay Claims Item:</b> Whoever completes payment first gets the item!
-                        </div>
-
-                        <a href="${venmoUrl}" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 100%; padding: 0.8rem; background: #008CFF; color: #ffffff; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.95rem; text-align: center; margin-top: 0.25rem;">
-                            Open Venmo App (@Zainer23) ↗
-                        </a>
-                    </div>
-                `;
+                document.getElementById('bm-title').textContent = 'Pay with Venmo';
+                box.innerHTML = steps([
+                    `Venmo opens with <b>${itemPriceFormatted}</b> filled in.`,
+                    `Keep your phone number (<b>${esc(phone)}</b>) in the payment note.`,
+                    'Once payment is confirmed, you\'ll get the gate code by text and the listing is marked sold.'
+                ]) + `<a class="bm-btn bm-btn-primary" href="${venmoUrl}" target="_blank" rel="noopener">Open Venmo</a>`;
                 setTimeout(() => { window.open(venmoUrl, '_blank'); }, 500);
             } else if (method === 'zelle') {
-                instructionBox.innerHTML = `
-                    <div style="background: #f8f0ff; border: 1.5px solid #7414CA; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem;">
-                        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e2c2ff; padding-bottom: 0.75rem;">
-                            <div style="display: flex; align-items: center; gap: 0.6rem;">
-                                <img src="images/zelle_logo.png" alt="Zelle" style="width: 32px; height: 32px; border-radius: 6px; object-fit: cover;">
-                                <span style="font-size: 1.1rem; font-weight: 800; color: #7414CA;">Zelle Payment</span>
-                            </div>
-                            <span style="font-size: 1.2rem; font-weight: 800; color: #050505;">${itemPriceFormatted}</span>
-                        </div>
-
-                        <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.92rem; color: #050505;">
-                            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
-                                <span style="width: 24px; height: 24px; border-radius: 50%; background: #7414CA; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px;">1</span>
-                                <div>Open your banking app and select <b>Zelle</b>.</div>
-                            </div>
-                            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
-                                <span style="width: 24px; height: 24px; border-radius: 50%; background: #7414CA; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px;">2</span>
-                                <div>Send <b>${itemPriceFormatted}</b> to <b>ZAIN KHAN</b> (<b>832-382-1675</b>).</div>
-                            </div>
-                            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
-                                <span style="width: 24px; height: 24px; border-radius: 50%; background: #7414CA; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px;">3</span>
-                                <div>Include your phone number (<b>${phone}</b>) in the Zelle memo!</div>
-                            </div>
-                            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
-                                <span style="width: 24px; height: 24px; border-radius: 50%; background: #7414CA; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px;">4</span>
-                                <div>Once payment is verified, Zain will text you the gate code and mark the listing as <b>SOLD</b>.</div>
-                            </div>
-                        </div>
-
-                        <div style="background: #ffffff; border: 1px solid #e2c2ff; border-radius: 8px; padding: 0.75rem; font-size: 0.82rem; color: #7414CA; font-weight: 600; text-align: center;">
-                            ⚡ <b>First to Pay Claims Item:</b> Whoever completes payment first receives the item!
-                        </div>
-                    </div>
-                `;
+                document.getElementById('bm-title').textContent = 'Pay with Zelle';
+                box.innerHTML = steps([
+                    'Open your bank app and choose Zelle.',
+                    `Send <b>${itemPriceFormatted}</b> to <b>Zain Khan</b> at <b>832-382-1675</b>.`,
+                    `Add your phone number (<b>${esc(phone)}</b>) in the memo.`,
+                    'Once payment is confirmed, you\'ll get the gate code by text and the listing is marked sold.'
+                ]) + `<button class="bm-btn bm-btn-primary" onclick="bmCopy('8323821675', this)">Copy Zelle number</button>`;
             } else if (method === 'cashapp') {
                 const cashappUrl = `https://cash.app/$z23k/${selectedItem.price}`;
-                instructionBox.innerHTML = `
-                    <div style="background: #f0fff4; border: 1.5px solid #00D632; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem;">
-                        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #b3ffd1; padding-bottom: 0.75rem;">
-                            <div style="display: flex; align-items: center; gap: 0.6rem;">
-                                <img src="images/cashapp_logo.png" alt="Cash App" style="width: 32px; height: 32px; border-radius: 6px; object-fit: cover;">
-                                <span style="font-size: 1.1rem; font-weight: 800; color: #00D632;">Cash App Payment</span>
-                            </div>
-                            <span style="font-size: 1.2rem; font-weight: 800; color: #050505;">${itemPriceFormatted}</span>
-                        </div>
-
-                        <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.92rem; color: #050505;">
-                            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
-                                <span style="width: 24px; height: 24px; border-radius: 50%; background: #00D632; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px;">1</span>
-                                <div>Redirecting to Cash App to pay <b>${itemPriceFormatted}</b> to <b>$z23k</b>.</div>
-                            </div>
-                            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
-                                <span style="width: 24px; height: 24px; border-radius: 50%; background: #00D632; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px;">2</span>
-                                <div>Type your phone number (<b>${phone}</b>) in the 'For' memo note.</div>
-                            </div>
-                            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
-                                <span style="width: 24px; height: 24px; border-radius: 50%; background: #00D632; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px;">3</span>
-                                <div>Once payment is verified, Zain will text you the gate code and mark the listing as <b>SOLD</b>.</div>
-                            </div>
-                        </div>
-
-                        <div style="background: #ffffff; border: 1px solid #b3ffd1; border-radius: 8px; padding: 0.75rem; font-size: 0.82rem; color: #00D632; font-weight: 600; text-align: center;">
-                            ⚡ <b>First to Pay Claims Item:</b> Whoever completes payment first receives the item!
-                        </div>
-
-                        <a href="${cashappUrl}" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 100%; padding: 0.8rem; background: #00D632; color: #ffffff; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.95rem; text-align: center; margin-top: 0.25rem;">
-                            Open Cash App ($z23k) ↗
-                        </a>
-                    </div>
-                `;
+                document.getElementById('bm-title').textContent = 'Pay with Cash App';
+                box.innerHTML = steps([
+                    `Cash App opens with <b>${itemPriceFormatted}</b> filled in.`,
+                    `Add your phone number (<b>${esc(phone)}</b>) in the note.`,
+                    'Once payment is confirmed, you\'ll get the gate code by text and the listing is marked sold.'
+                ]) + `<a class="bm-btn bm-btn-primary" href="${cashappUrl}" target="_blank" rel="noopener">Open Cash App</a>`;
                 setTimeout(() => { window.open(cashappUrl, '_blank'); }, 500);
             }
+        }
+
+        function showBuyStage(n) {
+            [1, 2, 3].forEach(i => document.getElementById('modal-stage-' + i).classList.toggle('force-hide', i !== n));
+            document.getElementById('bm-back').style.visibility = n > 1 ? 'visible' : 'hidden';
+            document.getElementById('bm-title').textContent = n === 1 ? 'Buy now' : n === 2 ? 'Choose payment' : document.getElementById('bm-title').textContent;
+            document.querySelector('#buy-modal .bm-sheet').scrollTop = 0;
+        }
+        function bmBack() {
+            if (!document.getElementById('modal-stage-3').classList.contains('force-hide')) showBuyStage(2);
+            else showBuyStage(1);
+        }
+        function bmCopy(text, btn) {
+            const done = () => { const t = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = t; }, 1500); };
+            if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
         }
 
         fetchInventory();
@@ -1868,88 +1831,68 @@ document.addEventListener('keydown', e => {
     </div>
 
     <!-- Buy / Checkout Modal -->
-    <div id="buy-modal" class="force-hide" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(4px);" onpointerdown="buyDownOnBackdrop = (event.target === this)" onclick="buyBackdropClick(event)">
-        <div class="modal-content" onclick="event.stopPropagation()" style="background: #ffffff; border-radius: 16px; width: 92%; max-width: 480px; padding: 1.75rem; box-shadow: 0 12px 32px rgba(0,0,0,0.2); position: relative; border: 1px solid #e4e6eb;">
-            <button onclick="closeModal()" style="position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%; background: #f0f2f5; border: none; color: #050505; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;">&times;</button>
-            
-            <!-- Stage 1: Phone Number -->
-            <div id="modal-stage-1">
-                <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.35rem; color: #050505;">Finalize Purchase</h3>
-                <p id="modal-item-name" style="font-size: 0.95rem; font-weight: 700; color: #1877f2; margin-bottom: 1.25rem;"></p>
-                
-                <div style="margin-bottom: 1.25rem;">
-                    <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #050505; margin-bottom: 0.4rem;">Your Phone # (For access code)</label>
-                    <input type="tel" id="buyer-phone" placeholder="555-555-5555" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #e4e6eb; font-size: 1rem; color: #050505; outline: none; box-sizing: border-box;">
-                    <div id="phone-error" style="color: #e41e3f; font-size: 0.8rem; display: none; margin-top: 6px; font-weight: 600;">Please enter your phone number for the gate code.</div>
-                </div>
-
-                <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
-                    <button onclick="closeModal()" style="padding: 0.65rem 1.25rem; border-radius: 8px; border: 1px solid #e4e6eb; background: #ffffff; color: #050505; font-weight: 600; cursor: pointer;">Cancel</button>
-                    <button onclick="goToStage2()" style="padding: 0.65rem 1.25rem; border-radius: 8px; border: none; background: #1877f2; color: #ffffff; font-weight: 700; cursor: pointer;">Continue to Payment →</button>
-                </div>
+    <div id="buy-modal" class="bm-overlay force-hide" style="display: none;" onpointerdown="buyDownOnBackdrop = (event.target === this)" onclick="buyBackdropClick(event)">
+        <div class="bm-sheet modal-content" role="dialog" aria-modal="true" aria-labelledby="bm-title" onclick="event.stopPropagation()">
+            <div class="bm-head">
+                <button class="bm-icon" id="bm-back" onclick="bmBack()" aria-label="Back" style="visibility: hidden;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <h3 id="bm-title">Buy now</h3>
+                <button class="bm-icon" onclick="closeModal()" aria-label="Close">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+                </button>
             </div>
 
-            <!-- Stage 2: Payment Method Selection -->
-            <div id="modal-stage-2" class="force-hide">
-                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
-                    <button onclick="goToStage1()" style="background: transparent; border: none; color: #1877f2; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 0;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                        Back
-                    </button>
-                    <span style="font-size: 0.78rem; color: #65676b; font-weight: 600;">Step 2 of 3</span>
-                </div>
-
-                <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem; color: #050505;">Select Payment Method</h3>
-                <p style="font-size: 0.85rem; color: #65676b; margin-bottom: 1rem;">Choose how you would like to complete your payment:</p>
-
-                <!-- First Come First Served Rule Callout -->
-                <div style="background: #fff8e6; border: 1px solid #ffe082; border-radius: 10px; padding: 0.75rem; margin-bottom: 1.25rem; display: flex; gap: 0.6rem; align-items: flex-start;">
-                    <span style="font-size: 1.1rem; flex-shrink: 0; line-height: 1;">⚡</span>
-                    <div style="font-size: 0.82rem; color: #8a6d3b; font-weight: 600; line-height: 1.4;">
-                        <b>First to Pay Claims Item:</b> Whoever sends payment first gets the item! Once payment is verified, the listing will be automatically marked as <b>SOLD</b>.
+            <div class="bm-body">
+                <div class="bm-item">
+                    <img id="bm-thumb" src="" alt="">
+                    <div>
+                        <div class="bm-item-name" id="modal-item-name"></div>
+                        <div class="bm-item-price" id="bm-price"></div>
                     </div>
                 </div>
 
-                <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem;">
-                    <!-- Venmo Button -->
-                    <button onclick="processPayment('venmo')" style="display: flex; align-items: center; justify-content: space-between; padding: 0.95rem 1.1rem; border-radius: 12px; border: 1.5px solid #008CFF; background: #f0f7ff; cursor: pointer; text-align: left;">
-                        <div style="display: flex; align-items: center; gap: 0.85rem;">
-                            <img src="images/venmo_logo.png" alt="Venmo Logo" style="width: 38px; height: 38px; border-radius: 8px; object-fit: cover; flex-shrink: 0;">
-                            <span style="font-weight: 700; color: #008CFF; font-size: 1.05rem;">Pay with Venmo</span>
-                        </div>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008CFF" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                    </button>
-
-                    <!-- Zelle Button -->
-                    <button onclick="processPayment('zelle')" style="display: flex; align-items: center; justify-content: space-between; padding: 0.95rem 1.1rem; border-radius: 12px; border: 1.5px solid #7414CA; background: #f8f0ff; cursor: pointer; text-align: left;">
-                        <div style="display: flex; align-items: center; gap: 0.85rem;">
-                            <img src="images/zelle_logo.png" alt="Zelle Logo" style="width: 38px; height: 38px; border-radius: 8px; object-fit: cover; flex-shrink: 0;">
-                            <span style="font-weight: 700; color: #7414CA; font-size: 1.05rem;">Pay with Zelle</span>
-                        </div>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7414CA" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                    </button>
-
-                    <!-- Cash App Button -->
-                    <button onclick="processPayment('cashapp')" style="display: flex; align-items: center; justify-content: space-between; padding: 0.95rem 1.1rem; border-radius: 12px; border: 1.5px solid #00D632; background: #f0fff4; cursor: pointer; text-align: left;">
-                        <div style="display: flex; align-items: center; gap: 0.85rem;">
-                            <img src="images/cashapp_logo.png" alt="Cash App Logo" style="width: 38px; height: 38px; border-radius: 8px; object-fit: cover; flex-shrink: 0;">
-                            <span style="font-weight: 700; color: #00D632; font-size: 1.05rem;">Pay with Cash App</span>
-                        </div>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00D632" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                    </button>
+                <!-- Step 1: phone -->
+                <div id="modal-stage-1">
+                    <label class="bm-label" for="buyer-phone">Your phone number</label>
+                    <input type="tel" id="buyer-phone" class="bm-input" placeholder="555-555-5555" autocomplete="tel" inputmode="tel">
+                    <div id="phone-error" class="bm-error" style="display: none;">Enter your phone number so we can text you the gate code.</div>
+                    <p class="bm-hint">We'll text the pickup gate code to this number after payment.</p>
+                    <div class="bm-actions">
+                        <button class="bm-btn bm-btn-primary" onclick="goToStage2()">Continue</button>
+                    </div>
                 </div>
 
-                <div style="display: flex; justify-content: flex-start;">
-                    <button onclick="closeModal()" style="padding: 0.65rem 1.25rem; border-radius: 8px; border: 1px solid #e4e6eb; background: #ffffff; color: #050505; font-weight: 600; cursor: pointer;">Cancel & Return to Shop</button>
+                <!-- Step 2: payment method -->
+                <div id="modal-stage-2" class="force-hide">
+                    <div class="bm-label">Payment method</div>
+                    <div class="bm-methods">
+                        <button class="bm-method" onclick="processPayment('venmo')">
+                            <img src="images/venmo_logo.png" alt="">
+                            <span class="bm-method-text"><b>Venmo</b><span>Opens the Venmo app</span></span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                        <button class="bm-method" onclick="processPayment('zelle')">
+                            <img src="images/zelle_logo.png" alt="">
+                            <span class="bm-method-text"><b>Zelle</b><span>Send from your bank app</span></span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                        <button class="bm-method" onclick="processPayment('cashapp')">
+                            <img src="images/cashapp_logo.png" alt="">
+                            <span class="bm-method-text"><b>Cash App</b><span>Opens the Cash App</span></span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    </div>
+                    <p class="bm-hint">First to pay gets the item. The listing is marked sold once payment is confirmed.</p>
                 </div>
-            </div>
 
-            <!-- Stage 3: Confirmation / Instructions -->
-            <div id="modal-stage-3" class="force-hide">
-                <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem; color: #050505;">Payment Instructions</h3>
-                <div id="instruction-content" style="margin-bottom: 1.25rem;"></div>
-                <div style="display: flex; justify-content: flex-end;">
-                    <button onclick="closeModal()" style="padding: 0.75rem 1.75rem; border-radius: 8px; border: none; background: #1877f2; color: #ffffff; font-weight: 700; cursor: pointer; font-size: 0.95rem;">Done / Return to Shop</button>
+                <!-- Step 3: instructions -->
+                <div id="modal-stage-3" class="force-hide">
+                    <div id="instruction-content"></div>
+                    <div class="bm-actions bm-actions-split">
+                        <button class="bm-btn bm-btn-secondary" onclick="goToStage2()">Choose another payment method</button>
+                        <button class="bm-btn bm-btn-secondary" onclick="closeModal()">Done</button>
+                    </div>
                 </div>
             </div>
         </div>
