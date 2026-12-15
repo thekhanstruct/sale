@@ -31,6 +31,26 @@ body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helv
 button { font-family: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; }
 .force-hide { display: none !important; }
+/* Pickup & parking */
+#pickup-modal { z-index: 10000; }
+.pk-map { width: 100%; aspect-ratio: 900 / 520; object-fit: cover; border: 1px solid #dadde1; border-radius: 8px; background: #f0f2f5; display: block; }
+.pk-addr { display: flex; gap: 12px; align-items: flex-start; }
+.pk-addr img { width: 36px; height: 36px; flex-shrink: 0; }
+.pk-addr b { font-size: 15px; font-weight: 600; color: #050505; }
+.pk-addr div { font-size: 15px; color: #050505; line-height: 1.4; }
+.pk-addr span { font-size: 13px; color: #65676b; }
+.pk-row { display: flex; gap: 8px; }
+.pk-row .bm-btn { width: auto; flex: 1; }
+.pk-or { display: flex; gap: 8px; margin-top: 8px; }
+.pk-or .bm-btn { flex: 1; width: auto; }
+.pk-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.pk-list li { display: flex; gap: 12px; font-size: 15px; line-height: 1.4; color: #050505; }
+.pk-list li svg { flex-shrink: 0; margin-top: 2px; color: #65676b; }
+.pk-list li span { color: #65676b; font-size: 13px; display: block; }
+.pk-section-title { font-size: 17px; font-weight: 700; color: #050505; }
+.pk-open-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 6px; border: none; background: #e4e6eb; color: #050505; font-size: 15px; font-weight: 600; margin-top: 4px; }
+.pk-open-btn:hover { background: #d8dadf; }
+
 /* Buy flow */
 .bm-overlay { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.5); align-items: center; justify-content: center; padding: 16px; }
 .bm-sheet { width: 100%; max-width: 440px; max-height: calc(100vh - 32px); overflow-y: auto; background: #fff; border-radius: 12px; box-shadow: 0 12px 28px rgba(0,0,0,.2), 0 2px 4px rgba(0,0,0,.1); text-align: left; }
@@ -316,6 +336,7 @@ a { color: inherit; }
             <div class="pickup-step"><b>2</b> Pay with Venmo, Zelle or Cash App. First to pay claims the item.</div>
             <div class="pickup-step"><b>3</b> Pick up at The Reunion Building, 9 E 4th St, first floor mailroom, 9 AM–5 PM.</div>
             <p class="pickup-note">The gate code is texted to you once payment is verified.</p>
+            <div><button class="pk-open-btn" type="button" onclick="openPickup()"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Map, directions &amp; parking</button></div>
         </div>
     </section>
 
@@ -1773,6 +1794,7 @@ function renderDetail() {
                     <img src="reunion-logo.svg" alt="">
                     <div><b>The Reunion Building</b><br>9 E 4th Street, Tulsa · First floor mailroom<br><span class="small">9 AM–5 PM · Gate code is texted after payment</span></div>
                 </div>
+                <button class="pk-open-btn" type="button" onclick="openPickup()">Directions &amp; parking</button>
             </div>
         </aside>
         <div class="detail-sticky">${buyBtn}${msgBtn}${saveBtn}</div>`;
@@ -1889,6 +1911,7 @@ document.addEventListener('keydown', e => {
                 <!-- Step 3: instructions -->
                 <div id="modal-stage-3" class="force-hide">
                     <div id="instruction-content"></div>
+                    <button class="pk-open-btn" type="button" onclick="openPickup()">Pickup directions &amp; parking</button>
                     <div class="bm-actions bm-actions-split">
                         <button class="bm-btn bm-btn-secondary" onclick="goToStage2()">Choose another payment method</button>
                         <button class="bm-btn bm-btn-secondary" onclick="closeModal()">Done</button>
@@ -1898,4 +1921,76 @@ document.addEventListener('keydown', e => {
         </div>
     </div>
 
+    <div id="pickup-modal" class="bm-overlay force-hide" style="display: none;" onpointerdown="pkDown = (event.target === this)" onclick="if (event.target === this && pkDown && Date.now() - pkFocus > 800) closePickup()">
+        <div class="bm-sheet" role="dialog" aria-modal="true" aria-labelledby="pk-title" onclick="event.stopPropagation()">
+            <div class="bm-head">
+                <span></span>
+                <h3 id="pk-title">Pickup &amp; parking</h3>
+                <button class="bm-icon" onclick="closePickup()" aria-label="Close">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="bm-body">
+                <a href="https://www.google.com/maps/search/?api=1&query=The+Reunion+9+E+4th+St+Tulsa+OK+74103" target="_blank" rel="noopener" aria-label="Open the map in Google Maps"><img class="pk-map" src="images/reunion-map.jpg" alt="Map of The Reunion Building at 9 E 4th Street in downtown Tulsa"></a>
+                <div class="pk-addr">
+                    <img src="reunion-logo.svg" alt="">
+                    <div><b>The Reunion Building</b><br>9 E 4th Street, Tulsa, OK 74103<br><span>First floor mailroom · 9 AM–5 PM · Gate code is texted after payment</span></div>
+                </div>
+
+                <div>
+                    <label class="bm-label" for="pk-origin">Get directions from your address</label>
+                    <div class="pk-row">
+                        <input id="pk-origin" class="bm-input" type="text" placeholder="Enter your address" autocomplete="street-address" onkeydown="if (event.key === 'Enter') pkDirections('google')">
+                    </div>
+                    <div class="pk-or">
+                        <button class="bm-btn bm-btn-primary" onclick="pkDirections('google')">Google Maps</button>
+                        <button class="bm-btn bm-btn-secondary" onclick="pkDirections('apple')">Apple Maps</button>
+                    </div>
+                    <p class="bm-hint">Leave it blank to start from your current location.</p>
+                </div>
+
+                <div>
+                    <div class="pk-section-title" style="margin-bottom: 10px;">Parking</div>
+                    <ul class="pk-list">
+                        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg><div>Metered street parking on 4th Street and the surrounding blocks<span>$1/hour, 2-hour limit</span></div></li>
+                        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg><div>Meters run Monday–Friday, 8 AM–5 PM<span>Free after 5 PM and on weekends</span></div></li>
+                        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg><div>Pay at the meter or in the ParkMobile app<span>Enter your plate and the zone number posted on the block</span></div></li>
+                    </ul>
+                    <p class="bm-hint">Rates from the City of Tulsa and Downtown Tulsa; check the posted signs when you park.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+    const PK_DEST = '9 E 4th St, Tulsa, OK 74103';
+    let pkDown = false, pkFocus = 0;
+    document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('#pickup-modal')) pkFocus = Date.now(); });
+    function openPickup() {
+        const m = document.getElementById('pickup-modal');
+        m.classList.remove('force-hide');
+        m.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+    function closePickup() {
+        const m = document.getElementById('pickup-modal');
+        m.classList.add('force-hide');
+        m.style.display = 'none';
+        const others = ['detail', 'buy-modal'].some(id => { const el = document.getElementById(id); return el && !el.classList.contains('force-hide'); });
+        if (!others) document.body.style.overflow = '';
+    }
+    function pkDirections(app) {
+        const origin = document.getElementById('pk-origin').value.trim();
+        let url;
+        if (app === 'apple') {
+            url = 'https://maps.apple.com/?daddr=' + encodeURIComponent(PK_DEST) + (origin ? '&saddr=' + encodeURIComponent(origin) : '');
+        } else {
+            url = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(PK_DEST) + (origin ? '&origin=' + encodeURIComponent(origin) : '');
+        }
+        window.open(url, '_blank', 'noopener');
+    }
+    document.addEventListener('keydown', e => {
+        const m = document.getElementById('pickup-modal');
+        if (e.key === 'Escape' && m && m.style.display === 'flex') { e.stopImmediatePropagation(); closePickup(); }
+    }, true);
+    </script>
 </body>
